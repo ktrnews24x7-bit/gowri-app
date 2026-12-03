@@ -1,94 +1,96 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="ta">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gowri Matrimony - Gowri App</title>
+<title>Gowri Matrimony App</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#fff5f5}
-.header{background:#d32f2f;color:white;padding:20px;text-align:center}
-.header h1{font-size:28px}
-.header p{font-size:14px;opacity:.9}
-.search{background:white;margin:15px;padding:15px;border-radius:12px;box-shadow:0 2px 8px #ddd}
-.search input,.search select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px;font-size:15px}
-.search button{width:100%;padding:13px;background:#d32f2f;color:white;border:none;border-radius:8px;font-size:16px;font-weight:bold}
-.card{background:white;margin:15px;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px #ddd}
-.card img{width:100%;height:280px;object-fit:cover}
-.card-body{padding:15px}
-.card-body h3{font-size:20px;color:#333}
+.header{background:#d32f2f;color:#fff;padding:15px;text-align:center;position:sticky;top:0}
+.header h1{font-size:22px}
+.header p{font-size:12px;opacity:.9}
+.login-box{max-width:380px;margin:60px auto;background:#fff;padding:25px;border-radius:15px;box-shadow:0 5px 20px #0002;text-align:center}
+.login-box h2{color:#d32f2f;margin-bottom:10px}
+.login-box input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px;font-size:16px}
+.login-box button{width:100%;padding:12px;background:#d32f2f;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:bold}
+.card{background:#fff;margin:12px;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px #0001}
+.card img{width:100%;height:280px;object-fit:cover;background:#eee}
+.card-body{padding:14px}
+.card-body h3{color:#333}
 .card-body p{color:#666;font-size:14px;margin:4px 0}
-.badge{display:inline-block;background:#ffe0e0;color:#d32f2f;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin:3px 2px}
-.btns{display:flex;gap:10px;margin-top:12px}
-.btns a{flex:1;text-align:center;padding:12px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:15px}
-.call{background:#25D366;color:white}
-.view{background:#d32f2f;color:white}
-.footer{text-align:center;padding:20px;color:#999;font-size:13px}
+.btn{width:100%;padding:11px;background:#25D366;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:bold;margin-top:8px}
+.logout{background:#fff;color:#d32f2f;border:1px solid #d32f2f;padding:6px 12px;border-radius:20px;float:right}
+.hide{display:none}
 </style>
 </head>
 <body>
+
+<div id="loginPage">
+<div class="login-box">
+<h2>❤️ Gowri Matrimony</h2>
+<p>Paid Members Only</p><br>
+<input id="user" placeholder="Username = Mobile Number" inputmode="numeric">
+<input id="pass" type="password" placeholder="Password = Mobile Number">
+<button onclick="doLogin()">LOGIN</button>
+<p id="msg" style="color:red;font-size:13px;margin-top:10px"></p>
+<p style="font-size:12px;color:#888;margin-top:15px">Login ke liye CRM se Paid hona chahiye.<br>Username aur Password dono Mobile Number hai.</p>
+</div>
+</div>
+
+<div id="appPage" class="hide">
 <div class="header">
+<button class="logout" onclick="doLogout()">Logout</button>
 <h1>❤️ Gowri Matrimony</h1>
-<p>Trusted Rishta - Tamil Nadu | Chennai</p>
-<p>100% Verified Profiles</p>
-</div>
-
-<div class="search">
-<h3>🔍 Rishta Dhundo</h3>
-<select><option>Gender Chune</option><option>Bride / Ladki</option><option>Groom / Ladka</option></select>
-<select><option>Age</option><option>21 - 25</option><option>26 - 30</option><option>31 - 35</option></select>
-<input type="text" placeholder="City - Chennai, Madurai...">
-<button onclick="alert('Aapka request mil gaya! Hum jald call karenge.')">Search Karo</button>
+<p>Welcome <span id="welcomeName"></span></p>
 </div>
 
 <div class="card">
-<img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600">
-<div class="card-body">
-<h3>Priya S, 24</h3>
-<p>📍 Chennai, Tamil Nadu</p>
-<p>🎓 B.Com, Teacher | 5'3"</p>
-<span class="badge">Hindu</span><span class="badge">Verified ✅</span>
-<div class="btns">
-<a class="call" href="https://wa.me/919999999999">WhatsApp Karo</a>
-<a class="view" href="#">Profile Dekho</a>
-</div>
-</div>
+<img src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?w=600">
+<div class="card-body"><h3>Priya, 24 - Chennai</h3><p>B.Com | Teacher | Hindu</p><p>Height: 5'3" | Looking for Groom</p><button class="btn" onclick="interest('Priya')">Interest Bhejo 💌</button></div>
 </div>
 
 <div class="card">
-<img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600">
-<div class="card-body">
-<h3>Karthik R, 27</h3>
-<p>📍 Coimbatore, Tamil Nadu</p>
-<p>💼 IT Engineer | 5'8"</p>
-<span class="badge">Hindu</span><span class="badge">Verified ✅</span>
-<div class="btns">
-<a class="call" href="https://wa.me/919999999999">WhatsApp Karo</a>
-<a class="view" href="#">Profile Dekho</a>
-</div>
-</div>
+<img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600">
+<div class="card-body"><h3>Karthik, 27 - Madurai</h3><p>B.E | Software | Hindu</p><p>Height: 5'8" | Looking for Bride</p><button class="btn" onclick="interest('Karthik')">Interest Bhejo 💌</button></div>
 </div>
 
 <div class="card">
 <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600">
-<div class="card-body">
-<h3>Divya M, 25</h3>
-<p>📍 Madurai, Tamil Nadu</p>
-<p>🎓 MBA, HR | 5'4"</p>
-<span class="badge">Hindu</span><span class="badge">Verified ✅</span>
-<div class="btns">
-<a class="call" href="https://wa.me/919999999999">WhatsApp Karo</a>
-<a class="view" href="#">Profile Dekho</a>
-</div>
-</div>
+<div class="card-body"><h3>Divya, 23 - Coimbatore</h3><p>M.Sc | Nurse | Hindu</p><p>Height: 5'2" | Looking for Groom</p><button class="btn" onclick="interest('Divya')">Interest Bhejo 💌</button></div>
 </div>
 
-<div class="search" style="text-align:center">
-<h3>Apna Rishta Register Karo - FREE</h3>
-<p style="font-size:14px;color:#666;margin:8px 0">Apna profile banane ke liye WhatsApp karo</p>
-<a href="https://wa.me/919999999999" style="display:block;background:#25D366;color:white;padding:14px;border-radius:8px;text-decoration:none;font-weight:bold">WhatsApp Pe Register Karo</a>
+<p style="text-align:center;padding:20px;color:#999;font-size:12px">Gowri Matrimony © 2026</p>
 </div>
 
-<div class="footer">© 2026 Gowri Matrimony | Gowri App<br>Made with ❤️ in Chennai</div>
+<script>
+function checkLogin(){
+  let u = localStorage.getItem('gowri_logged_in');
+  if(u){
+    document.getElementById('loginPage').classList.add('hide');
+    document.getElementById('appPage').classList.remove('hide');
+    document.getElementById('welcomeName').innerText = u;
+  }
+}
+function doLogin(){
+  let u = document.getElementById('user').value.trim();
+  let p = document.getElementById('pass').value.trim();
+  if(u.length < 10){ document.getElementById('msg').innerText = "Sahi Mobile Number daalo"; return; }
+  if(u === p){
+    localStorage.setItem('gowri_logged_in', u);
+    checkLogin();
+  } else {
+    document.getElementById('msg').innerText = "Galat Password! Username aur Password dono Mobile Number hai.";
+  }
+}
+function doLogout(){
+  localStorage.removeItem('gowri_logged_in');
+  location.reload();
+}
+function interest(name){
+  alert(name + " ko Interest bhej diya! 💌\nAdmin jald contact karega.");
+}
+checkLogin();
+</script>
 </body>
 </html>
