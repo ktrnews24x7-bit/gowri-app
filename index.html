@@ -8,17 +8,13 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#fff5f5;padding-bottom:70px}
 .header{background:#d32f2f;color:#fff;padding:15px;text-align:center;position:sticky;top:0;z-index:10}
-.header h1{font-size:22px}
-.header p{font-size:12px;opacity:.9}
 .login-box{max-width:380px;margin:60px auto;background:#fff;padding:25px;border-radius:15px;box-shadow:0 5px 20px #0002;text-align:center}
 .login-box h2{color:#d32f2f;margin-bottom:10px}
 .login-box input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px;font-size:16px}
 .login-box button{width:100%;padding:12px;background:#d32f2f;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:bold}
 .card{background:#fff;margin:12px;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px #0001}
-.card img{width:100%;height:280px;object-fit:cover;background:#eee}
+.card img{width:100%;height:280px;object-fit:cover}
 .card-body{padding:14px}
-.card-body h3{color:#333}
-.card-body p{color:#666;font-size:14px;margin:4px 0}
 .btn{width:100%;padding:11px;background:#25D366;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:bold;margin-top:8px}
 .btn2{width:100%;padding:11px;background:#d32f2f;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:bold;margin-top:8px}
 .logout{background:#fff;color:#d32f2f;border:1px solid #d32f2f;padding:6px 12px;border-radius:20px;float:right}
@@ -28,126 +24,4 @@ body{background:#fff5f5;padding-bottom:70px}
 .bottom button.active{color:#d32f2f;border-top:3px solid #d32f2f}
 .profile-box{background:#fff;margin:12px;padding:20px;border-radius:12px;text-align:center}
 .profile-box img{width:110px;height:110px;border-radius:50%;object-fit:cover}
-.match-tag{background:#ffebee;color:#d32f2f;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
-.support-head{background:#fff;margin:12px;padding:15px;border-radius:12px;display:flex;align-items:center;gap:12px}
-.support-head img{width:55px;height:55px;border-radius:50%;background:#d32f2f;padding:10px}
-.chat-box{background:#fff;margin:12px;border-radius:12px;padding:12px;min-height:260px}
-.msg{background:#eee;padding:9px 12px;border-radius:12px;margin:6px 0;max-width:85%;font-size:14px}
-.msg.me{background:#d32f2f;color:#fff;margin-left:auto}
-.chat-input{display:flex;gap:8px;margin:12px}
-.chat-input input{flex:1;padding:11px;border:1px solid #ddd;border-radius:20px}
-.chat-input button{padding:11px 18px;background:#d32f2f;color:#fff;border:none;border-radius:20px;font-weight:bold}
-.quick{display:flex;gap:8px;flex-wrap:wrap;margin:0 12px}
-.quick button{padding:8px 12px;border:1px solid #d32f2f;background:#fff;color:#d32f2f;border-radius:20px;font-size:13px}
-</style>
-</head>
-<body>
-
-<div id="loginPage">
-<div class="login-box">
-<h2>❤️ Gowri Matrimony</h2>
-<p>Paid Members Only</p><br>
-<input id="user" placeholder="Username = Mobile Number" inputmode="numeric">
-<input id="pass" type="password" placeholder="Password = Mobile Number">
-<button onclick="doLogin()">LOGIN</button>
-<p id="msg" style="color:red;font-size:13px;margin-top:10px"></p>
-<p style="font-size:12px;color:#888;margin-top:15px">Username aur Password dono Mobile Number hai.</p>
-</div>
-</div>
-
-<div id="appPage" class="hide">
-<div class="header">
-<button class="logout" onclick="doLogout()">Logout</button>
-<h1>❤️ Gowri Matrimony</h1>
-<p>Welcome <span id="welcomeName"></span></p>
-</div>
-
-<!-- HOME -->
-<div id="homeTab">
-<div class="card">
-<img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600">
-<div class="card-body"><h3>Priya, 24 - Chennai</h3><p>B.Com | Teacher | Hindu</p><p>Height: 5'3" | Looking for Groom</p><button class="btn" onclick="interest('Priya')">Interest Bhejo 💌</button></div>
-</div>
-<div class="card">
-<img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600">
-<div class="card-body"><h3>Karthik, 27 - Madurai</h3><p>B.E | Software | Hindu</p><p>Height: 5'8" | Looking for Bride</p><button class="btn" onclick="interest('Karthik')">Interest Bhejo 💌</button></div>
-</div>
-<div class="card">
-<img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600">
-<div class="card-body"><h3>Divya, 23 - Coimbatore</h3><p>M.Sc | Nurse | Hindu</p><p>Height: 5'2" | Looking for Groom</p><button class="btn" onclick="interest('Divya')">Interest Bhejo 💌</button></div>
-</div>
-</div>
-
-<!-- MATCH -->
-<div id="matchTab" class="hide">
-<h3 style="padding:15px 12px 5px">💘 Your Matches - Weekly Match</h3>
-<div class="card">
-<img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600">
-<div class="card-body"><h3>Priya, 24 - Chennai <span class="match-tag">98% Match</span></h3><p>B.Com | Teacher | Hindu</p><button class="btn" onclick="interest('Priya')">Interest Bhejo 💌</button><button class="btn2" onclick="alert('Unmatch kar diya')">Unmatch ❌</button></div>
-</div>
-<div class="card">
-<img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600">
-<div class="card-body"><h3>Divya, 23 - Coimbatore <span class="match-tag">95% Match</span></h3><p>M.Sc | Nurse | Hindu</p><button class="btn" onclick="interest('Divya')">Interest Bhejo 💌</button><button class="btn2" onclick="alert('Unmatch kar diya')">Unmatch ❌</button></div>
-</div>
-</div>
-
-<!-- CHAT - ONLY SUPPORT TEAM -->
-<div id="chatTab" class="hide">
-<div class="support-head">
-<img src="https://cdn-icons-png.flaticon.com/512/1946/1946429.png">
-<div><b>Gowri Matrimony Support Team ❤️</b><p style="color:green;font-size:13px">● Online - Jaldi reply karenge</p><p style="color:#888;font-size:12px">Ladka / Ladki se direct chat nahi, sirf Admin se baat hogi</p></div>
-</div>
-
-<div class="quick">
-<button onclick="quickMsg('Mujhe Priya ka profile chahiye')">Priya ka profile chahiye</button>
-<button onclick="quickMsg('Mera Weekly Match bhejo')">Weekly Match bhejo</button>
-<button onclick="quickMsg('Payment karna hai')">Payment karna hai</button>
-<button onclick="quickMsg('Profile edit karna hai')">Profile edit karna hai</button>
-</div>
-
-<div class="chat-box" id="chatBox">
-<div class="msg">Vanakkam 🙏 Gowri Matrimony Support me welcome! Kya help chahiye?</div>
-<div class="msg">Aap kisi bhi profile ke liye Interest bhej sakte ho, hum unse baat karke aapko batayenge.</div>
-</div>
-<div class="chat-input"><input id="chatMsg" placeholder="Support ko message likho..."><button onclick="sendMsg()">Send</button></div>
-<button class="btn" style="margin:0 12px;width:calc(100% - 24px)" onclick="window.open('https://wa.me/919841332872?text=Hi Gowri Matrimony Support','_blank')">WhatsApp pe Baat Karo 📲</button>
-<p style="text-align:center;font-size:11px;color:#999;padding:10px">Ye chat sirf Gowri Matrimony Support Team ko jayega</p>
-</div>
-
-<!-- PROFILE -->
-<div id="profileTab" class="hide">
-<div class="profile-box">
-<img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300">
-<h3 style="margin-top:10px">My Profile</h3>
-<p style="color:#666;margin-top:8px">Mobile: <b><span id="myMobile"></span></b></p>
-<p style="color:#666">Status: <b style="color:green">Paid Member ✅</b></p>
-<p style="color:#666">Plan: 6 Months</p><br>
-<button class="btn" onclick="alert('Support ko message bhejo profile edit ke liye')">Edit Profile ✏️</button>
-<button class="btn2" onclick="doLogout()">Logout</button>
-</div>
-</div>
-
-<!-- BOTTOM MENU -->
-<div class="bottom">
-<button id="btnHome" class="active" onclick="showTab('home')">🏠<br>Home</button>
-<button id="btnMatch" onclick="showTab('match')">💘<br>Match</button>
-<button id="btnChat" onclick="showTab('chat')">💬<br>Chat</button>
-<button id="btnProfile" onclick="showTab('profile')">👤<br>Profile</button>
-</div>
-</div>
-
-<script>
-function showTab(t){
-  ['home','match','chat','profile'].forEach(x=>{
-    document.getElementById(x+'Tab').classList.add('hide');
-    document.getElementById('btn'+x.charAt(0).toUpperCase()+x.slice(1)).classList.remove('active');
-  });
-  document.getElementById(t+'Tab').classList.remove('hide');
-  document.getElementById('btn'+t.charAt(0).toUpperCase()+t.slice(1)).classList.add('active');
-}
-function sendMsg(){
-  let v=document.getElementById('chatMsg').value.trim();
-  if(!v) return;
-  let d=document.createElement('div'); d.className='msg me'; d.innerText=v;
-  document.getElementById('chatBox').appendChild(d);
-  document.getElementById('chatMsg').value='';
+.match-tag{background:#
