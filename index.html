@@ -1,27 +1,13 @@
-<!DOCTYPE html>
-<html lang="ta">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gowri Matrimony App</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#fff5f5;padding-bottom:70px}
-.header{background:#d32f2f;color:#fff;padding:15px;text-align:center;position:sticky;top:0;z-index:10}
-.login-box{max-width:380px;margin:60px auto;background:#fff;padding:25px;border-radius:15px;box-shadow:0 5px 20px #0002;text-align:center}
-.login-box h2{color:#d32f2f;margin-bottom:10px}
-.login-box input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px;font-size:16px}
-.login-box button{width:100%;padding:12px;background:#d32f2f;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:bold}
-.card{background:#fff;margin:12px;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px #0001}
-.card img{width:100%;height:280px;object-fit:cover}
-.card-body{padding:14px}
-.btn{width:100%;padding:11px;background:#25D366;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:bold;margin-top:8px}
-.btn2{width:100%;padding:11px;background:#d32f2f;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:bold;margin-top:8px}
-.logout{background:#fff;color:#d32f2f;border:1px solid #d32f2f;padding:6px 12px;border-radius:20px;float:right}
-.hide{display:none}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;z-index:20}
-.bottom button{flex:1;padding:10px 0;border:none;background:#fff;font-size:13px;font-weight:bold;color:#888}
-.bottom button.active{color:#d32f2f;border-top:3px solid #d32f2f}
-.profile-box{background:#fff;margin:12px;padding:20px;border-radius:12px;text-align:center}
-.profile-box img{width:110px;height:110px;border-radius:50%;object-fit:cover}
-.match-tag{background:#
+</style>
+</head>
+<body>
+<div id="loginPage"><div class="login-box"><h2>❤️ Gowri Matrimony</h2><p>Paid Members Only</p><br><input id="user" placeholder="Username = Mobile Number"><input id="pass" type="password" placeholder="Password = Mobile Number"><button onclick="doLogin()">LOGIN</button><p id="msg" style="color:red"></p></div></div>
+<div id="appPage" class="hide"><h1 style="text-align:center;padding:20px">Welcome <span id="welcomeName"></span></h1><button onclick="doLogout()" style="padding:10px 20px;margin:20px">Logout</button></div>
+<script>
+function checkLogin(){let u=localStorage.getItem('gowri_logged_in');if(u){document.getElementById('loginPage').classList.add('hide');document.getElementById('appPage').classList.remove('hide');document.getElementById('welcomeName').innerText=u;}}
+function doLogin(){let u=document.getElementById('user').value.trim();let p=document.getElementById('pass').value.trim();if(u===p && u.length>=10){localStorage.setItem('gowri_logged_in',u);checkLogin();}else{document.getElementById('msg').innerText="Galat Password";}}
+function doLogout(){localStorage.removeItem('gowri_logged_in');location.reload();}
+checkLogin();
+</script>
+</body>
+</html>
