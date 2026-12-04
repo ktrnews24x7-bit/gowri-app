@@ -6,8 +6,8 @@
 <title>Gowri Matrimony App</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#fff5f5}
-.header{background:#d32f2f;color:#fff;padding:15px;text-align:center;position:sticky;top:0}
+body{background:#fff5f5;padding-bottom:70px}
+.header{background:#d32f2f;color:#fff;padding:15px;text-align:center;position:sticky;top:0;z-index:10}
 .header h1{font-size:22px}
 .header p{font-size:12px;opacity:.9}
 .login-box{max-width:380px;margin:60px auto;background:#fff;padding:25px;border-radius:15px;box-shadow:0 5px 20px #0002;text-align:center}
@@ -20,8 +20,15 @@ body{background:#fff5f5}
 .card-body h3{color:#333}
 .card-body p{color:#666;font-size:14px;margin:4px 0}
 .btn{width:100%;padding:11px;background:#25D366;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:bold;margin-top:8px}
+.btn2{width:100%;padding:11px;background:#d32f2f;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:bold;margin-top:8px}
 .logout{background:#fff;color:#d32f2f;border:1px solid #d32f2f;padding:6px 12px;border-radius:20px;float:right}
 .hide{display:none}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee;z-index:20}
+.bottom button{flex:1;padding:12px 0;border:none;background:#fff;font-size:14px;font-weight:bold;color:#888}
+.bottom button.active{color:#d32f2f;border-top:3px solid #d32f2f}
+.profile-box{background:#fff;margin:12px;padding:20px;border-radius:12px;text-align:center}
+.profile-box img{width:110px;height:110px;border-radius:50%;object-fit:cover}
+.match-tag{background:#ffebee;color:#d32f2f;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
 </style>
 </head>
 <body>
@@ -45,31 +52,83 @@ body{background:#fff5f5}
 <p>Welcome <span id="welcomeName"></span></p>
 </div>
 
+<!-- HOME PAGE -->
+<div id="homeTab">
 <div class="card">
-<img src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?w=600">
+<img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600">
 <div class="card-body"><h3>Priya, 24 - Chennai</h3><p>B.Com | Teacher | Hindu</p><p>Height: 5'3" | Looking for Groom</p><button class="btn" onclick="interest('Priya')">Interest Bhejo 💌</button></div>
 </div>
-
 <div class="card">
 <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600">
 <div class="card-body"><h3>Karthik, 27 - Madurai</h3><p>B.E | Software | Hindu</p><p>Height: 5'8" | Looking for Bride</p><button class="btn" onclick="interest('Karthik')">Interest Bhejo 💌</button></div>
 </div>
-
 <div class="card">
-<img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600">
+<img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600">
 <div class="card-body"><h3>Divya, 23 - Coimbatore</h3><p>M.Sc | Nurse | Hindu</p><p>Height: 5'2" | Looking for Groom</p><button class="btn" onclick="interest('Divya')">Interest Bhejo 💌</button></div>
 </div>
+</div>
 
-<p style="text-align:center;padding:20px;color:#999;font-size:12px">Gowri Matrimony © 2026</p>
+<!-- MATCH PAGE -->
+<div id="matchTab" class="hide">
+<h3 style="padding:15px 12px 5px">💘 Your Matches - Weekly Match</h3>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600">
+<div class="card-body"><h3>Priya, 24 - Chennai <span class="match-tag">98% Match</span></h3><p>B.Com | Teacher | Hindu</p><p>Aapke profile se match hua hai</p><button class="btn" onclick="interest('Priya')">Interest Bhejo 💌</button><button class="btn2" onclick="alert('Priya ko Unmatch kar diya')">Unmatch ❌</button></div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600">
+<div class="card-body"><h3>Divya, 23 - Coimbatore <span class="match-tag">95% Match</span></h3><p>M.Sc | Nurse | Hindu</p><p>Weekly Match me aayi hai</p><button class="btn" onclick="interest('Divya')">Interest Bhejo 💌</button><button class="btn2" onclick="alert('Divya ko Unmatch kar diya')">Unmatch ❌</button></div>
+</div>
+</div>
+
+<!-- PROFILE PAGE -->
+<div id="profileTab" class="hide">
+<div class="profile-box">
+<img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300">
+<h3 style="margin-top:10px">My Profile</h3>
+<p style="color:#666;margin-top:8px">Mobile: <b><span id="myMobile"></span></b></p>
+<p style="color:#666">Status: <b style="color:green">Paid Member ✅</b></p>
+<p style="color:#666">Plan: 6 Months</p>
+<br>
+<button class="btn" onclick="alert('Admin se contact karein profile edit ke liye')">Edit Profile ✏️</button>
+<button class="btn2" onclick="doLogout()">Logout</button>
+</div>
+<div class="profile-box" style="text-align:left">
+<h3>⚙️ Settings</h3>
+<p style="margin-top:10px;color:#666">• My Interests</p>
+<p style="color:#666">• Who Viewed My Profile</p>
+<p style="color:#666">• Help - Call Admin</p>
+</div>
+</div>
+
+<!-- BOTTOM MENU -->
+<div class="bottom">
+<button id="btnHome" class="active" onclick="showTab('home')">🏠<br>Home</button>
+<button id="btnMatch" onclick="showTab('match')">💘<br>Match</button>
+<button id="btnProfile" onclick="showTab('profile')">👤<br>Profile</button>
+</div>
+
 </div>
 
 <script>
+function showTab(t){
+  document.getElementById('homeTab').classList.add('hide');
+  document.getElementById('matchTab').classList.add('hide');
+  document.getElementById('profileTab').classList.add('hide');
+  document.getElementById('btnHome').classList.remove('active');
+  document.getElementById('btnMatch').classList.remove('active');
+  document.getElementById('btnProfile').classList.remove('active');
+  if(t=='home'){document.getElementById('homeTab').classList.remove('hide');document.getElementById('btnHome').classList.add('active');}
+  if(t=='match'){document.getElementById('matchTab').classList.remove('hide');document.getElementById('btnMatch').classList.add('active');}
+  if(t=='profile'){document.getElementById('profileTab').classList.remove('hide');document.getElementById('btnProfile').classList.add('active');}
+}
 function checkLogin(){
   let u = localStorage.getItem('gowri_logged_in');
   if(u){
     document.getElementById('loginPage').classList.add('hide');
     document.getElementById('appPage').classList.remove('hide');
     document.getElementById('welcomeName').innerText = u;
+    document.getElementById('myMobile').innerText = u;
   }
 }
 function doLogin(){
