@@ -1,13 +1,11 @@
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#fff5f5;padding:20px}
+.login-box{max-width:380px;margin:40px auto;background:#fff;padding:25px;border-radius:15px;box-shadow:0 5px 20px #0002;text-align:center}
+.login-box h2{color:#d32f2f;margin-bottom:10px}
+.login-box input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px;font-size:16px}
+.login-box button{width:100%;padding:12px;background:#d32f2f;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:bold}
+#appPage{text-align:center}
+#appPage h1{color:#d32f2f;margin:20px 0}
+#appPage button{padding:12px 25px;background:#d32f2f;color:#fff;border:none;border-radius:8px;font-weight:bold}
 </style>
-</head>
-<body>
-<div id="loginPage"><div class="login-box"><h2>❤️ Gowri Matrimony</h2><p>Paid Members Only</p><br><input id="user" placeholder="Username = Mobile Number"><input id="pass" type="password" placeholder="Password = Mobile Number"><button onclick="doLogin()">LOGIN</button><p id="msg" style="color:red"></p></div></div>
-<div id="appPage" class="hide"><h1 style="text-align:center;padding:20px">Welcome <span id="welcomeName"></span></h1><button onclick="doLogout()" style="padding:10px 20px;margin:20px">Logout</button></div>
-<script>
-function checkLogin(){let u=localStorage.getItem('gowri_logged_in');if(u){document.getElementById('loginPage').classList.add('hide');document.getElementById('appPage').classList.remove('hide');document.getElementById('welcomeName').innerText=u;}}
-function doLogin(){let u=document.getElementById('user').value.trim();let p=document.getElementById('pass').value.trim();if(u===p && u.length>=10){localStorage.setItem('gowri_logged_in',u);checkLogin();}else{document.getElementById('msg').innerText="Galat Password";}}
-function doLogout(){localStorage.removeItem('gowri_logged_in');location.reload();}
-checkLogin();
-</script>
-</body>
-</html>
